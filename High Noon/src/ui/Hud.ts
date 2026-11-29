@@ -16,6 +16,7 @@ export class Hud {
   private dynamiteText: Phaser.GameObjects.Text;
   private killText: Phaser.GameObjects.Text;
   private bountyText: Phaser.GameObjects.Text;
+  private bossWarning: Phaser.GameObjects.Text;
   private healthBar: Phaser.GameObjects.Image;
   private hotbarGroup: Phaser.GameObjects.Group;
   private hotbarHideTimer?: Phaser.Time.TimerEvent;
@@ -47,6 +48,18 @@ export class Hud {
     this.bountyText = this.pin(scene.add.text(850, 16, '', {
       fontSize: '22px', color: '#e00606', ...DARK_PANEL,
     }));
+    this.bossWarning = scene.add.text(scene.scale.width / 2, scene.scale.height / 2,
+      'Deadman Dan has heard wind of your tales.\nPrepare to fight!', {
+        fontSize: '28px',
+        color: '#ffd447',
+        align: 'center',
+        backgroundColor: '#2a2a2a',
+        padding: { x: 16, y: 12 },
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(110)
+      .setVisible(false);
     this.killText = this.pin(scene.add.text(850, 45, '', {
       fontSize: '22px', color: '#e00606', ...DARK_PANEL,
     }));
@@ -70,6 +83,7 @@ export class Hud {
     this.bountyText,
     this.killText,
     this.healthBar,
+    this.bossWarning,
 
     ]);
     const minimapH = 250;
@@ -135,6 +149,17 @@ export class Hud {
 
   setCash(amount: number) {
     this.cashText.setText(`Cash: $${amount}`);
+  }
+
+  showBossWarning() {
+    this.bossWarning.setAlpha(1).setVisible(true);
+    this.bossWarning.scene.tweens.add({
+      targets: this.bossWarning,
+      alpha: 0,
+      delay: 3000,
+      duration: 700,
+      onComplete: () => this.bossWarning.setVisible(false),
+    });
   }
 
   setKills(kills: number) {

@@ -40,6 +40,19 @@ export const BALANCE = {
     searchSpeedFactor: 0.75,
   },
 
+  boss: {
+    spawnThreshold: 100,
+    spawnDistance: 220,
+    maxHealth: 16,
+    speedMultiplier: 1.75,
+    fireInterval: 900,
+    reloadTime: 3000,
+    bulletSpeed: 650,
+    size: 24,
+    color: 0x7a1515,
+    cashDrop: 500,
+  },
+
   horse: {
     price:10,
     mountRange:40,

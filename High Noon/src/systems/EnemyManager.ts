@@ -46,6 +46,21 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
     }
   }
 
+  spawnBoss() {
+    const spawn = this.findBossSpawn();
+    const boss = BALANCE.boss;
+    this.group.add(new Enemy(this.scene, spawn.x, spawn.y, this.pathfinder, boss.size, {
+      maxHealth: boss.maxHealth,
+      speedMultiplier: boss.speedMultiplier,
+      fireInterval: boss.fireInterval,
+      reloadTime: boss.reloadTime,
+      bulletSpeed: boss.bulletSpeed,
+      cashDrop: boss.cashDrop,
+      isBoss: true,
+      color: boss.color,
+    }));
+  }
+
   update(kills: number) {
     const now = this.scene.time.now;
     for (const enemy of this.group.getChildren() as Enemy[]) {
@@ -58,6 +73,7 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
       }
 
       enemy.enemyDot.setPosition(enemy.x, enemy.y);
+      enemy.bossIndicator?.setPosition(enemy.x, enemy.y);
       enemy.updateReloadBar(now);
     }
   }
@@ -86,7 +102,48 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
     const direction = new Phaser.Math.Vector2(this.target.x - enemy.x, this.target.y - enemy.y)
       .rotate(Phaser.Math.FloatBetween(-BALANCE.enemy.spread, BALANCE.enemy.spread))
       .normalize();
-    this.projectiles.fireEnemyBullet(enemy.x, enemy.y, direction);
+    this.projectiles.fireEnemyBullet(enemy.x, enemy.y, direction, enemy.bulletSpeed);
+  }
+
+  private findBossSpawn(): SpawnPoint {
+    const radii = [BALANCE.boss.spawnDistance - 60, BALANCE.boss.spawnDistance, BALANCE.boss.spawnDistance + 60];
+    const startAngle = Phaser.Math.FloatBetween(0, Math.PI * 2);
+    for (const radius of radii) {
+      for (let step = 0; step < 24; step++) {
+        const angle = startAngle + (step / 24) * Math.PI * 2;
+        const x = this.target.x + Math.cos(angle) * radius;
+        const y = this.target.y + Math.sin(angle) * radius;
+        if (
+          x >= 32 && x <= this.level.width - 32 &&
+          y >= 32 && y <= this.level.height - 32 &&
+          !this.level.isWall(x, y)
+        ) {
+          return { x, y };
+        }
+      }
+    }
+
+    let nearest = this.level.findFreeSpot();
+    let nearestDistance = Phaser.Math.Distance.Between(
+      nearest.x,
+      nearest.y,
+      this.target.x,
+      this.target.y,
+    );
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const candidate = this.level.findFreeSpot();
+      const distance = Phaser.Math.Distance.Between(
+        candidate.x,
+        candidate.y,
+        this.target.x,
+        this.target.y,
+      );
+      if (distance < nearestDistance) {
+        nearest = candidate;
+        nearestDistance = distance;
+      }
+    }
+    return nearest;
   }
 
   private onShot(enemy: Enemy, bullet?: Phaser.GameObjects.Rectangle) {
@@ -128,7 +185,7 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
       });
     }
 
-    this.emit(EnemyManager.Events.Killed);
+    this.emit(EnemyManager.Events.Killed, enemy);
     if (this.group.countActive() === 0) {
       this.emit(EnemyManager.Events.WaveCleared);
     }

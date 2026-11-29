@@ -45,8 +45,12 @@ export class Projectiles {
     });
   }
 
-  fireEnemyBullet(fromX: number, fromY: number, direction: Phaser.Math.Vector2) {
-    const speed = BALANCE.enemy.bulletSpeed;
+  fireEnemyBullet(
+    fromX: number,
+    fromY: number,
+    direction: Phaser.Math.Vector2,
+    speed: number = BALANCE.enemy.bulletSpeed,
+  ) {
     const bullet = this.scene.add.rectangle(fromX, fromY, 6, 6, 0xffd000);
     bullet.setData('damage', BALANCE.enemy.bulletDamage);
 

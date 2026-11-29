@@ -1,6 +1,7 @@
 import * as Phaser from "phaser";
 import { Level } from "../../world/Level.ts";
 import { Player } from "../../entities/Player.ts";
+import type { Enemy } from "../../entities/Enemy.ts";
 import { Projectiles } from "../../systems/Projectiles.ts";
 import { Weapon } from "../../systems/Weapon.ts";
 import { EnemyManager } from "../../systems/EnemyManager.ts";
@@ -39,6 +40,11 @@ export class GameScene extends Phaser.Scene {
   private interactKey!: Phaser.Input.Keyboard.Key;
   private horsePrompt!: Phaser.GameObjects.Text;
   private riding = false;
+  private bossSpawned = false;
+  private bossCashPending = false;
+  private waveClearPending = false;
+  private bossCheatInput = "";
+  private static readonly BOSS_CHEAT_CODE = "deadmandan";
   private fireKey!: Phaser.Input.Keyboard.Key;
   private reloadKey!: Phaser.Input.Keyboard.Key;
   private defaultZoom = 1;
@@ -89,6 +95,7 @@ export class GameScene extends Phaser.Scene {
       () => {
         this.score += BALANCE.cash.value;
         this.hud.setCash(this.score);
+        this.maybeSpawnBoss();
       },
     );
 
@@ -102,6 +109,7 @@ export class GameScene extends Phaser.Scene {
       () => {
         this.score += BALANCE.goldBag.value;
         this.hud.setCash(this.score);
+        this.maybeSpawnBoss();
       },
     );
 
@@ -211,8 +219,10 @@ export class GameScene extends Phaser.Scene {
   private setupInput() {
     const keyboard = this.input.keyboard!;
     keyboard.on("keydown-ESC", this.openPauseMenu, this);
+    keyboard.on("keydown", this.handleBossCheatCode, this);
     this.events.once("shutdown", () => {
       keyboard.off("keydown-ESC", this.openPauseMenu, this);
+      keyboard.off("keydown", this.handleBossCheatCode, this);
     });
     keyboard.on("keydown-ONE", () => {
       this.hud.showHotbar();
@@ -280,12 +290,31 @@ export class GameScene extends Phaser.Scene {
       this.camZoom(BALANCE.player.dodgeZoomOut, BALANCE.player.dodgeZoomTime);
     });
 
-    this.enemies.on(EnemyManager.Events.Killed, () => {
+    this.enemies.on(EnemyManager.Events.Killed, (enemy: Enemy) => {
       this.kills += 1;
       this.hud.setKills(this.kills);
+      if (enemy.cashDrop > 0) {
+        const amount = enemy.cashDrop;
+        this.bossCashPending = true;
+        this.pickups.dropCash(enemy.x, enemy.y, amount, () => {
+          this.score += amount;
+          this.hud.setCash(this.score);
+          this.bossCashPending = false;
+          if (this.waveClearPending) {
+            this.scene.restart();
+          }
+        });
+      }
+      this.maybeSpawnBoss();
     });
 
-    this.enemies.on(EnemyManager.Events.WaveCleared, () => this.scene.restart());
+    this.enemies.on(EnemyManager.Events.WaveCleared, () => {
+      if (this.bossCashPending) {
+        this.waveClearPending = true;
+        return;
+      }
+      this.scene.restart();
+    });
 
     this.physics.add.overlap(this.player, this.enemies.group, () => this.onPlayerHit());
     this.physics.add.overlap(this.player, this.projectiles.enemyBullets, (_player, bullet) => {
@@ -305,6 +334,35 @@ export class GameScene extends Phaser.Scene {
       this.explodeDynamite(x, y);
       this.enemies.explodeAt(x, y, BALANCE.dynamite.blastRadius);
     });
+  }
+
+  private maybeSpawnBoss() {
+    const bounty = this.kills * BALANCE.cash.value;
+    if (this.score < BALANCE.boss.spawnThreshold && bounty < BALANCE.boss.spawnThreshold) {
+      return;
+    }
+    this.spawnBoss();
+  }
+
+  private handleBossCheatCode(event: KeyboardEvent) {
+    if (event.key.length !== 1) {
+      return;
+    }
+    this.bossCheatInput = (this.bossCheatInput + event.key.toLowerCase())
+      .slice(-GameScene.BOSS_CHEAT_CODE.length);
+    if (this.bossCheatInput === GameScene.BOSS_CHEAT_CODE) {
+      this.spawnBoss();
+      this.bossCheatInput = "";
+    }
+  }
+
+  private spawnBoss() {
+    if (this.bossSpawned) {
+      return;
+    }
+    this.bossSpawned = true;
+    this.hud.showBossWarning();
+    this.enemies.spawnBoss();
   }
 
   private fireAtPointer() {

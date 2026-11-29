@@ -123,6 +123,10 @@ export class Weapon {
     if (this.equipedGun === 'dynamite') {
       return false;
     }
+    if (this.ammo <= 0) {
+      this.startReload();
+      return false;
+    }
     //Cannot shoot while waiting for the weapon delay to end
     const now = this.scene.time.now;
     
@@ -132,16 +136,9 @@ export class Weapon {
 
     //Cancel reload if the player shoots
     if (this.reloading) {
-      if (this.ammo <= 0) {
-        return false;
-      }
       this.cancelReload();
     }
-    
-    //Cannot shoot while no ammo
-    if (this.ammo <= 0) {
-      return false;
-    }
+
     this.shotDelay = this.scene.time.now + fireDelay;
 
     

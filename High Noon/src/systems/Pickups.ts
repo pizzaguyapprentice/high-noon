@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { BALANCE } from '../config/balance.ts';
 import { Level } from '../world/Level.ts';
 
 
@@ -38,16 +39,42 @@ export class Pickups {
   ) {
     for (let i = 0; i < count; i += 1) {
       const { x, y } = this.level.findFreeSpot();
-      const pickup = this.scene.add.text(x, y, emoji, {
-        backgroundColor,
-        fontSize: size + "px",
-        padding,
-      });
-
-      pickup.setData('onCollect', onCollect);
-      pickup.setData('sound', sound);
-      this.group.add(pickup);
+      this.createPickup(x, y, emoji, backgroundColor, sound, size, padding, onCollect);
     }
+  }
+
+  dropCash(x: number, y: number, amount: number, onCollect: () => void) {
+    this.createPickup(
+      x,
+      y,
+      `${BALANCE.goldBag.emoji} $${amount}`,
+      BALANCE.goldBag.bgColor,
+      BALANCE.goldBag.sound,
+      BALANCE.goldBag.size,
+      BALANCE.goldBag.padding,
+      onCollect,
+    );
+  }
+
+  private createPickup(
+    x: number,
+    y: number,
+    emoji: string,
+    backgroundColor: string,
+    sound: string,
+    size: number,
+    padding: { left: number; right: number; top: number; bottom: number },
+    onCollect: () => void,
+  ) {
+    const pickup = this.scene.add.text(x, y, emoji, {
+      backgroundColor,
+      fontSize: size + "px",
+      padding,
+    });
+
+    pickup.setData('onCollect', onCollect);
+    pickup.setData('sound', sound);
+    this.group.add(pickup);
   }
 
   private collect(pickup: Phaser.GameObjects.Text) {
