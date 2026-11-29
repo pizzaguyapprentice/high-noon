@@ -37,6 +37,7 @@ export class Weapon {
   private reloadEndsAt = 0;
   private shotTimes: number[] = [];
   private reloadBar: ReloadBar;
+  private readonly models: Record<"revolver" | "rifle" | "shotgun", Phaser.GameObjects.Rectangle>;
   private gun = "revolver";
   private shotDelay = 0;
   private lastPositionX = 0;
@@ -47,12 +48,17 @@ export class Weapon {
 
   constructor(
     private scene: Phaser.Scene,
-    private owner: { x: number; y: number },
+    private owner: { x: number; y: number; depth: number },
     private projectiles: Projectiles,
     private onAmmoChanged: (state: AmmoState) => void,
   ) 
   {
     this.reloadBar = new ReloadBar(scene, 0x2ecc71);
+    this.models = {
+      revolver: scene.add.rectangle(0, 0, 12, 6, 0x808080).setOrigin(0, 0.5).setVisible(false),
+      rifle: scene.add.rectangle(0, 0, 20, 5, 0x808080).setOrigin(0, 0.5).setVisible(false),
+      shotgun: scene.add.rectangle(0, 0, 18, 7, 0x808080).setOrigin(0, 0.5).setVisible(false),
+    };
     this.lastPositionX = owner.x;
     this. lastPositionY = owner.y;
     this.notify();
@@ -232,6 +238,8 @@ export class Weapon {
   }
 
   update() {
+    this.updateModel();
+
     //Tracking for playermovement to apply movement penalty
     const now = this.scene.time.now;
 
@@ -252,6 +260,32 @@ export class Weapon {
     
 
     this.reloadBar.show(this.owner.x, this.owner.y, 1 - remaining / duration, remaining);
+  }
+
+  private updateModel() {
+    const pointer = this.scene.input.activePointer;
+    const world = this.scene.cameras.main.getWorldPoint(pointer.x, pointer.y);
+    const angle = Phaser.Math.Angle.Between(this.owner.x, this.owner.y, world.x, world.y);
+    const model = this.gun === "revolver" || this.gun === "rifle" || this.gun === "shotgun"
+      ? this.models[this.gun]
+      : undefined;
+
+    for (const firearmModel of Object.values(this.models)) {
+      firearmModel.setVisible(firearmModel === model);
+    }
+
+    if (!model) {
+      return;
+    }
+
+    const playerEdge = 8;
+    model
+      .setPosition(
+        this.owner.x + Math.cos(angle) * playerEdge,
+        this.owner.y + Math.sin(angle) * playerEdge,
+      )
+      .setRotation(angle)
+      .setDepth(this.owner.depth + 1);
   }
 
   private endReload() {
