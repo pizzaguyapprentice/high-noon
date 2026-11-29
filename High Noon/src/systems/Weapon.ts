@@ -148,6 +148,14 @@ export class Weapon {
     const target = new Phaser.Math.Vector2(targetX, targetY);
     //Line between cursor and player
     const direction = target.clone().subtract(from).normalize();
+    const angle = direction.angle();
+    const model = this.gun === "revolver" || this.gun === "rifle" || this.gun === "shotgun"
+      ? this.models[this.gun]
+      : undefined;
+    const muzzleDistance = 8 + (model?.width ?? 0);
+    const muzzleX = this.owner.x + Math.cos(angle) * muzzleDistance;
+    const muzzleY = this.owner.y + Math.sin(angle) * muzzleDistance;
+    this.projectiles.createShotSmoke(muzzleX, muzzleY);
 
     //creating the circle at the end.
     const coneCenter =  target.clone();
@@ -169,7 +177,7 @@ export class Weapon {
       //Clones the Coords of target, gives vector with the angle and scales the randomization with trueArea
       const landing = coneCenter.clone().add(direction.clone().rotate(angle).scale(trueArea));
 
-      this.projectiles.firePlayerBullet(from.x, from.y, landing.x, landing.y, bulletSpeed, damage);
+      this.projectiles.firePlayerBullet(muzzleX, muzzleY, landing.x, landing.y, bulletSpeed, damage);
     }
     //Audio for shooting
     this.scene.sound.play('sixshootershot', { volume: 0.2 });

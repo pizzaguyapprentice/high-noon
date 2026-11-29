@@ -64,6 +64,17 @@ export class Projectiles {
     });
   }
 
+  createShotSmoke(x: number, y: number) {
+    const smoke = this.scene.add.circle(x, y, 4, 0x808080, 0.65).setDepth(5);
+    this.scene.tweens.add({
+      targets: smoke,
+      scale: 2,
+      alpha: 0,
+      duration: 300,
+      onComplete: () => smoke.destroy(),
+    });
+  }
+
   tracePlayerBullets(
     targets: Phaser.Physics.Arcade.Group,
     onHit: (target: Phaser.GameObjects.GameObject, bullet: Phaser.GameObjects.Rectangle) => void,

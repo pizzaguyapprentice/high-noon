@@ -192,22 +192,6 @@ export class GameScene extends Phaser.Scene {
     this.hud.playerDot.setPosition(this.player.x, this.player.y);
     this.hud.setEquipedGun(this.weapon.equipedGun, this.kills);
 
-    [
-      ...this.projectiles.playerBullets.getChildren(),
-      ...this.projectiles.enemyBullets.getChildren(),
-    ].forEach((bullet) => {
-      const { x, y } = bullet as Phaser.GameObjects.Rectangle;
-      const smokeTrail = this.add.circle(x, y, 3, 0x808080, 0.5);
-
-      this.tweens.add({
-        targets: smokeTrail,
-        alpha: 0,
-        duration: 250,
-        onComplete: () => smokeTrail.destroy(),
-      });
-    });
-
-
   }
 
   private setupCamera() {
@@ -296,7 +280,7 @@ export class GameScene extends Phaser.Scene {
       if (enemy.cashDrop > 0) {
         const amount = enemy.cashDrop;
         this.bossCashPending = true;
-        this.pickups.dropCash(enemy.x, enemy.y, amount, () => {
+        this.pickups.dropCash(enemy.x, enemy.y, () => {
           this.score += amount;
           this.hud.setCash(this.score);
           this.bossCashPending = false;

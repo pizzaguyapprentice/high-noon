@@ -41,6 +41,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
   private shotsFired = 0;
   private reloadUntil = 0;
   private reloadBar: ReloadBar;
+  private readonly weaponModel: Phaser.GameObjects.Rectangle;
   enemyDot;
   bossIndicator?: Phaser.GameObjects.Text;
   private path: Phaser.Math.Vector2[] = [];
@@ -66,6 +67,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
     scene.add.existing(this);
     scene.physics.add.existing(this);
     this.body.setCollideWorldBounds(true);
+    this.weaponModel = scene.add.rectangle(x, y, 12, 6, 0x808080).setOrigin(0, 0.5);
     this.healthBar = scene.add.graphics().setDepth(20);
     this.updateHealthBar();
     this.enemyDot = scene.add.circle(x, y, 50, 0x0);
@@ -101,6 +103,27 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
 
   think(perception: EnemyPerception){
     this.ai.update(perception);
+  }
+
+  aimAt(target: { x: number; y: number }) {
+    const angle = Phaser.Math.Angle.Between(this.x, this.y, target.x, target.y);
+    const barrelOffset = this.width / 2;
+    this.weaponModel
+      .setPosition(
+        this.x + Math.cos(angle) * barrelOffset,
+        this.y + Math.sin(angle) * barrelOffset,
+      )
+      .setRotation(angle)
+      .setDepth(this.depth + 1);
+  }
+
+  getMuzzlePosition(): Phaser.Math.Vector2 {
+    const angle = this.weaponModel.rotation;
+    const distance = this.width / 2 + this.weaponModel.width;
+    return new Phaser.Math.Vector2(
+      this.x + Math.cos(angle) * distance,
+      this.y + Math.sin(angle) * distance,
+    );
   }
 
   chase(target: { x: number; y: number }, kills: number) {
@@ -219,6 +242,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
   }
 
   destroy(fromScene?: boolean) {
+    this.weaponModel?.destroy();
     this.enemyDot?.destroy();
     this.bossIndicator?.destroy();
     this.healthBar?.destroy();
