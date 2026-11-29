@@ -106,7 +106,7 @@ export class Hud {
 
     this.playerDot = scene.add.circle(player.x, player.y, 70, 0x0);
     this.playerDot.setDepth(100);
-    const uiObjects: Phaser.GameObjects.GameObject[] = [...this.hudGroup.getChildren(), minimapBorder]
+    const uiObjects: Phaser.GameObjects.GameObject[] = [...this.hudGroup.getChildren(), minimapBorder, ...this.hotbarGroup.getChildren()]
     const isUi = (obj: Phaser.GameObjects.GameObject) => uiObjects.includes(obj);
     //so doesnt show on main non minimap screen
     //main camera doesnt draw the HUD

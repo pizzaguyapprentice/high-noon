@@ -277,6 +277,7 @@ export class GameScene extends Phaser.Scene {
     this.player.on(Player.Events.Dodge, () => {
       this.weapon.cancelReload();
       this.weapon.addRound();
+      this.camZoom(BALANCE.player.dodgeZoomOut, BALANCE.player.dodgeZoomTime);
     });
 
     this.enemies.on(EnemyManager.Events.Killed, () => {
@@ -312,7 +313,20 @@ export class GameScene extends Phaser.Scene {
       this.placeDynamite();
       return;
     }
-    this.weapon.fire(this.reticle.aim.x, this.reticle.aim.y, this.reticle.radius);
+    const fired = this.weapon.fire(this.reticle.aim.x, this.reticle.aim.y, this.reticle.radius);
+    if (fired) {
+    this.camZoom(this.weapon.stats.shootZoomOut, this.weapon.stats.shootZoomTime);
+    }
+  }
+
+   private camZoom(amount: number, time: number) {
+    let normalZoom=this.defaultZoom;
+    if (this.riding) {
+    normalZoom=this.defaultZoom*BALANCE.horse.horseZoomOut;
+    }
+
+    this.cameras.main.setZoom(normalZoom*amount);
+    this.cameras.main.zoomTo(normalZoom, time, 'Sine.easeOut', true);
   }
 
   private placeDynamite() {
@@ -339,6 +353,7 @@ export class GameScene extends Phaser.Scene {
       onComplete: () => explosion.destroy(),
     });
     this.sound.play("ricochet-1", { volume: 0.4 });
+    this.camZoom(BALANCE.dynamite.shootZoomOut, BALANCE.dynamite.shootZoomTime);
   }
 
   private onPlayerHit(damage = 1) {
@@ -346,8 +361,12 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
+    this.camZoom(BALANCE.player.hitZoomOut, BALANCE.player.hitZoomTime);
+    this.cameras.main.flashEffect.alpha = BALANCE.player.hitScreenTransparency;
+    this.cameras.main.flash(BALANCE.player.hitScreenTime, 255, 0, 0);
+
     this.sound.play(`playerhit${Phaser.Math.Between(0, 2)}`, {
-      volume: Phaser.Math.FloatBetween(0.3, 0.35),
+      volume: Phaser.Math.FloatBetween(0.8, 1),
       detune: Phaser.Math.Between(-600, -350),
     });
 
@@ -392,7 +411,7 @@ private mount() {
   this.horse.mount();
   this.sound.play('horseneigh', { volume: 0.4 });
   this.pickups.collectEnabled = false;
-  this.cameras.main.zoomTo(this.defaultZoom*0.90,600, 'Sine.easeInOut');
+  this.cameras.main.zoomTo(this.defaultZoom*BALANCE.horse.horseZoomOut, BALANCE.horse.horseZoomTime, 'Sine.easeInOut', true);
 }
 
 private dismount() {
@@ -411,7 +430,7 @@ private dismount() {
   const body = this.player.body as Phaser.Physics.Arcade.Body;
   body.reset(x, y); 
   this.pickups.collectEnabled = true;
-  this.cameras.main.zoomTo(this.defaultZoom, 600, 'Sine.easeInOut');
+  this.cameras.main.zoomTo(this.defaultZoom, BALANCE.horse.horseZoomTime, 'Sine.easeInOut', true);
 }
 
 private updateHorsePrompt() {

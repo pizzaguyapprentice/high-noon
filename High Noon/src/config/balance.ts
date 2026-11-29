@@ -1,7 +1,7 @@
 export const BALANCE = {
-  rifleUnlockKills: 2,
-  shotgunUnlockKills: 3,
-  dynamiteUnlockKills: 4,
+  rifleUnlockKills: 0,
+  shotgunUnlockKills: 0,
+  dynamiteUnlockKills: 0,
   horse: {
     price:10,
     mountRange:40,
@@ -10,7 +10,10 @@ export const BALANCE = {
     deceleration: 400,
     speeds:{stand: 0, walk:70,trot:140,canter:220,gallop:320},
     //radians per second
-    turnRates:{stand:3,walk:3,trot:2.5,canter:2,gallop:1.4}
+    turnRates:{stand:3,walk:3,trot:2.5,canter:2,gallop:1.4},
+    //cam zoom out on horse
+    horseZoomOut: 0.9,
+    horseZoomTime: 150,
   },
   player: {
     maxHealth: 4,
@@ -19,6 +22,12 @@ export const BALANCE = {
     dodgeCooldown: 1500,
     dodgeDuration: 400,
     dodgeMultiplier: 2.5,
+    dodgeZoomOut: 0.98,
+    dodgeZoomTime: 100,
+    hitZoomOut: 0.87,
+    hitZoomTime: 500,
+    hitScreenTransparency: 0.3,
+    hitScreenTime: 100,
   },
   revolver: {
     damage: 2,
@@ -35,6 +44,9 @@ export const BALANCE = {
     maxCircleScale: 2.5,
     range: 100,
     movementPenalty: 1,
+    //cam zoom out when shooting
+    shootZoomOut: 0.95,
+    shootZoomTime: 200,
   },
   rifle: {
     damage: 4,
@@ -51,7 +63,8 @@ export const BALANCE = {
     maxCircleScale: 2.5,
     range:300,
     movementPenalty: 3,
-
+    shootZoomOut: 0.85,
+    shootZoomTime: 400,
   },
   shotgun: {
     damage: 1,
@@ -68,10 +81,14 @@ export const BALANCE = {
     maxCircleScale: 2.8,
     range: 100,
     movementPenalty: 1.3,
+    shootZoomOut: 0.8,
+    shootZoomTime: 500,
   },
   dynamite: {
     activationRadius: 120,
     blastRadius: 160,
+    shootZoomOut: 0.7,
+    shootZoomTime: 500,
   },
   enemy: {
     maxHealth: 2,
@@ -97,7 +114,7 @@ export const BALANCE = {
   cowboyHat: {
     placedOnMap: 7,
     emoji: "🤠",
-    bgColor: "#6262626c",
+    bgColor: "#b1afaf37",
     sound: "moneypickup",
     size: 25,
     padding: { left: 2, right: 2, top: 2, bottom: 2 },
@@ -109,7 +126,7 @@ export const BALANCE = {
     placedOnMap: 15,
     healAmount: 2,
     emoji: "🍺",
-    bgColor: "#6262626c",
+    bgColor: "#b1afaf37",
     sound: "heal",
     size: 25,
     padding: { left: 2, right: 2, top: 2, bottom: 2 },
@@ -119,7 +136,7 @@ export const BALANCE = {
     placedOnMap: 15,
     value: 10,
     emoji: "💵",
-    bgColor: "#6262626c",
+    bgColor: "#b1afaf37",
     sound: "moneypickup",
     size: 30,
     padding: { left: 2, right: 2, top: 2, bottom: 2 },
@@ -129,7 +146,7 @@ export const BALANCE = {
     placedOnMap: 5,
     value: 50,
     emoji: "💰",
-    bgColor: "#6262626c",
+    bgColor: "#b1afaf37",
     sound: "moneypickup",
     size: 25,
     padding: { left: 2, right: 2, top: 2, bottom: 2 },

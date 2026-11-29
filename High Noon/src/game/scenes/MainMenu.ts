@@ -40,7 +40,7 @@ export class MainMenu extends Scene {
   private drawMenu() {
     this.menuItems = [];
     this.add.image(512, 384, "background");
-    this.add.rectangle(512, 384, 1024, 768, 0x0b1018, this.pauseGame ? 0.72 : 0.1);
+    this.add.rectangle(512, 384, 1024, 768, 0x0b1018, this.pauseGame ? 0.5 : 0);
     this.add.image(512, 240, "logo").setScale(0.85);
 
     this.showMainMenu();
@@ -49,19 +49,19 @@ export class MainMenu extends Scene {
   private showMainMenu() {
     this.clearMenuItems();
     if (this.pauseGame) {
-      this.addMenuText(512, 350, "Paused", {
+      this.addMenuText(512, 300, "Paused", {
         ...TEXT_STYLE,
         fontSize: 42,
       });
     }
-    this.addButton(512, 440, "PLAY", () => {
+    this.addButton(512, 400, "PLAY", () => {
       if (this.pauseGame) {
         this.closePauseMenu();
       } else {
         this.scene.start("GameScene");
       }
     });
-    this.addButton(512, 500, "OPTIONS", () => this.showOptions());
+    this.addButton(512, 450, "OPTIONS", () => this.showOptions());
 
     if (this.pauseGame) {
       this.addMenuText(512, 700, "Press ESC to resume", {

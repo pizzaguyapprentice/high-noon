@@ -18,6 +18,8 @@ interface WeaponStats {
   maxCircleScale: number;
   range: number;
   movementPenalty: number;
+  shootZoomOut: number;
+  shootZoomTime: number;
 }
 
 export interface AmmoState {
@@ -55,7 +57,7 @@ export class Weapon {
     this. lastPositionY = owner.y;
     this.notify();
   }
-  private get stats(): WeaponStats{
+  get stats(): WeaponStats{
     switch (this.gun) {
       case "rifle":
         return BALANCE.rifle;
