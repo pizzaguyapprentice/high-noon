@@ -220,19 +220,19 @@ export class GameScene extends Phaser.Scene {
     });
     keyboard.on("keydown-TWO", () => {
       this.hud.showHotbar();
-      if (this.kills >= BALANCE.rifleUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.rifleUnlockKills) {
         this.weapon.equipedGun = "rifle";
       }
     });
     keyboard.on("keydown-THREE", () => {
       this.hud.showHotbar();
-      if (this.kills >= BALANCE.shotgunUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.shotgunUnlockKills) {
         this.weapon.equipedGun = "shotgun";
       }
     });
     keyboard.on("keydown-FOUR", () => {
       this.hud.showHotbar();
-      if (this.kills >= BALANCE.dynamiteUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.dynamiteUnlockKills) {
         this.weapon.equipedGun = "dynamite";
       }
     });
@@ -243,13 +243,13 @@ export class GameScene extends Phaser.Scene {
       deltaY: number,
     ) => {
       const availableGuns = ["revolver"];
-      if (this.kills >= BALANCE.rifleUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.rifleUnlockKills) {
         availableGuns.push("rifle");
       }
-      if (this.kills >= BALANCE.shotgunUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.shotgunUnlockKills) {
         availableGuns.push("shotgun");
       }
-      if (this.kills >= BALANCE.dynamiteUnlockKills) {
+      if (this.kills >= BALANCE.unlocks.dynamiteUnlockKills) {
         availableGuns.push("dynamite");
       }
 
@@ -369,6 +369,18 @@ export class GameScene extends Phaser.Scene {
       volume: Phaser.Math.FloatBetween(0.8, 1),
       detune: Phaser.Math.Between(-600, -350),
     });
+
+    for (let i = 0; i < BALANCE.blood.splatterCount; i++) {
+          const bloodDrop = this.add.circle(this.player.x, this.player.y, 2, 0x780606);
+           this.tweens.add({
+              targets: bloodDrop,
+              x:this.player.x + Phaser.Math.Between(-40, 40),
+              y:this.player.y  + Phaser.Math.Between(-40, 40),
+              alpha: 0,
+              duration: 250,
+              onComplete: () => bloodDrop.destroy(),
+          });
+        }
 
     this.hud.setHealth(this.player.currentHealth);
 

@@ -109,6 +109,25 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
       detune: Phaser.Math.Between(0, 800),
     });
 
+    const pool = this.scene.add.circle(enemy.x, enemy.y, 2, 0X780606).setDepth(-1);
+    this.scene.tweens.add({
+    targets: pool,
+    radius: Phaser.Math.Between(BALANCE.blood.bloodPoolMinSize, BALANCE.blood.bloodPoolMaxSize),
+    duration: Phaser.Math.Between(BALANCE.blood.bloodPoolMinTime, BALANCE.blood.bloodPoolMaxTime),
+    });
+
+    for (let i = 0; i < BALANCE.blood.splatterCount; i++) {
+      const bloodDrop = this.scene.add.circle(enemy.x, enemy.y, 2, 0x780606);
+       this.scene.tweens.add({
+          targets: bloodDrop,
+          x:enemy.x + Phaser.Math.Between(-40, 40),
+          y:enemy.y  + Phaser.Math.Between(-40, 40),
+          alpha: 0,
+          duration: 250,
+          onComplete: () => bloodDrop.destroy(),
+      });
+    }
+
     this.emit(EnemyManager.Events.Killed);
     if (this.group.countActive() === 0) {
       this.emit(EnemyManager.Events.WaveCleared);

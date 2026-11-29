@@ -138,18 +138,18 @@ export class Hud {
   }
 
   setKills(kills: number) {
-    if (kills < BALANCE.rifleUnlockKills) {
-    this.rifleText.setText('2: rifle - kills: ' + (BALANCE.rifleUnlockKills - kills));
+    if (kills < BALANCE.unlocks.rifleUnlockKills) {
+    this.rifleText.setText('2: rifle - kills: ' + (BALANCE.unlocks.rifleUnlockKills - kills));
     } else {
     this.rifleText.setText('2: rifle');
     }
-    if (kills < BALANCE.shotgunUnlockKills) {
-    this.shotgunText.setText('3: shotgun - kills: ' + (BALANCE.shotgunUnlockKills - kills));
+    if (kills < BALANCE.unlocks.shotgunUnlockKills) {
+    this.shotgunText.setText('3: shotgun - kills: ' + (BALANCE.unlocks.shotgunUnlockKills - kills));
     } else {
     this.shotgunText.setText('3: shotgun');
     }
-    if (kills < BALANCE.dynamiteUnlockKills) {
-    this.dynamiteText.setText('4: dynamite - kills: ' + (BALANCE.dynamiteUnlockKills - kills));
+    if (kills < BALANCE.unlocks.dynamiteUnlockKills) {
+    this.dynamiteText.setText('4: dynamite - kills: ' + (BALANCE.unlocks.dynamiteUnlockKills - kills));
     } else {
     this.dynamiteText.setText('4: dynamite');
     }
@@ -164,7 +164,7 @@ export class Hud {
     this.revolverText.setColor('#2a0f0f');
     }
 
-    if (kills < BALANCE.rifleUnlockKills) {
+    if (kills < BALANCE.unlocks.rifleUnlockKills) {
     this.rifleText.setColor('#747272');
     } else if (gun === 'rifle') {
       this.rifleText.setColor('#e00606');
@@ -172,7 +172,7 @@ export class Hud {
     this.rifleText.setColor('#2a0f0f');
     }
 
-    if (kills < BALANCE.shotgunUnlockKills) {
+    if (kills < BALANCE.unlocks.shotgunUnlockKills) {
     this.shotgunText.setColor('#747272');
     } else if (gun === 'shotgun') {
     this.shotgunText.setColor('#e00606');
@@ -180,7 +180,7 @@ export class Hud {
     this.shotgunText.setColor('#2a0f0f');
     }
 
-    if (kills < BALANCE.dynamiteUnlockKills) {
+    if (kills < BALANCE.unlocks.dynamiteUnlockKills) {
     this.dynamiteText.setColor('#747272');
     } else if (gun === 'dynamite') {
     this.dynamiteText.setColor('#e00606');

@@ -28,7 +28,7 @@ export class Level {
       allTiles.push(added);
     }
 
-    this.map.createLayer('Ground', allTiles);
+    this.map.createLayer('Ground', allTiles).setDepth(-2);
 
     const walls = this.map.createLayer('Walls', allTiles) as Phaser.Tilemaps.TilemapLayer | null;
     if (!walls) {

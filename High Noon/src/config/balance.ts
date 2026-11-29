@@ -1,7 +1,45 @@
 export const BALANCE = {
-  rifleUnlockKills: 0,
-  shotgunUnlockKills: 0,
-  dynamiteUnlockKills: 0,
+  
+  player: {
+    maxHealth: 4,
+    speed: 100,
+
+    reloadSpeed: 80,
+
+    dodgeCooldown: 1500,
+    dodgeDuration: 400,
+    dodgeMultiplier: 2.5,
+    dodgeZoomOut: 0.98,
+    dodgeZoomTime: 100,
+
+    hitZoomOut: 0.87,
+    hitZoomTime: 500,
+    hitScreenTransparency: 0.3,
+    hitScreenTime: 100,
+  },
+
+  enemy: {
+    maxHealth: 2,
+    speed: 60,
+
+    bulletDamage: 1,
+    bulletSpeed: 500,
+    fireInterval: 2000,
+    fireIntervalPerKill: 40,
+    reloadTime: 6000,
+    clipSize: 6,
+    spread: 0.7,
+
+    speedPerKill: 3,
+    killScalingCap: 20,
+
+    loseRange:500,
+    detectRange: 500,      
+    reactionTime: 1000,     
+    searchDuration: 6000,   
+    searchSpeedFactor: 0.75,
+  },
+
   horse: {
     price:10,
     mountRange:40,
@@ -15,20 +53,23 @@ export const BALANCE = {
     horseZoomOut: 0.9,
     horseZoomTime: 150,
   },
-  player: {
-    maxHealth: 4,
-    speed: 100,
-    reloadSpeed: 80,
-    dodgeCooldown: 1500,
-    dodgeDuration: 400,
-    dodgeMultiplier: 2.5,
-    dodgeZoomOut: 0.98,
-    dodgeZoomTime: 100,
-    hitZoomOut: 0.87,
-    hitZoomTime: 500,
-    hitScreenTransparency: 0.3,
-    hitScreenTime: 100,
+
+  blood: {
+    bloodPoolMinSize: 15,
+    bloodPoolMaxSize: 25,
+    bloodPoolMinTime: 1500,
+    bloodPoolMaxTime:2000,
+    splatterCount: 25,
+    },
+
+
+//guns
+  unlocks: {
+  rifleUnlockKills: 1,
+  shotgunUnlockKills: 2,
+  dynamiteUnlockKills: 3,
   },
+
   revolver: {
     damage: 2,
     maxAmmo: 6,
@@ -44,10 +85,10 @@ export const BALANCE = {
     maxCircleScale: 2.5,
     range: 100,
     movementPenalty: 1,
-    //cam zoom out when shooting
     shootZoomOut: 0.95,
     shootZoomTime: 200,
   },
+
   rifle: {
     damage: 4,
     maxAmmo: 8,
@@ -66,6 +107,7 @@ export const BALANCE = {
     shootZoomOut: 0.85,
     shootZoomTime: 400,
   },
+
   shotgun: {
     damage: 1,
     maxAmmo: 2,
@@ -84,33 +126,16 @@ export const BALANCE = {
     shootZoomOut: 0.8,
     shootZoomTime: 500,
   },
+
   dynamite: {
     activationRadius: 120,
     blastRadius: 160,
     shootZoomOut: 0.7,
     shootZoomTime: 500,
   },
-  enemy: {
-    maxHealth: 2,
-    bulletDamage: 1,
-    speed: 60,
-    speedPerKill: 3,
-    bulletSpeed: 500,
-    fireInterval: 2000,
-    fireIntervalPerKill: 40,
-    reloadTime: 6000,
-    clipSize: 6,
-    spread: 0.7,
-    killScalingCap: 20,
-    loseRange:500,
-    detectRange: 500,      
-    reactionTime: 1000,     
-    searchDuration: 6000,   
-    searchSpeedFactor: 0.75,
-  },
+  
 
-  //pickups
-
+//pickups
   cowboyHat: {
     placedOnMap: 7,
     emoji: "🤠",
