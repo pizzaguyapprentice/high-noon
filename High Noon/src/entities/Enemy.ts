@@ -55,7 +55,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
     size = 16,
     options?: EnemyOptions,
   ) {
-    super(scene, x, y, size, size, options?.color ?? 0xff2020);
+    super(scene, x, y, size, size, options?.color ?? 0x333333);
     this.maxHealth = options?.maxHealth ?? BALANCE.enemy.maxHealth;
     this.health = this.maxHealth;
     this.speedMultiplier = options?.speedMultiplier ?? 1;
@@ -98,6 +98,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
     }
     this.health = Math.max(0, this.health - amount);
     this.updateHealthBar();
+    this.setFillStyle(0x780606);
     return this.health <= 0;
   }
 

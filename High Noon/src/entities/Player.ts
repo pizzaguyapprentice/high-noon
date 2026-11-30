@@ -69,6 +69,8 @@ export class Player extends Phaser.GameObjects.Ellipse {
     this.health = Math.max(0, this.health - amount);
     this.updateHealthBar();
     this.protectAfterHit();
+    this.setFillStyle(0x780606);
+    this.scene.time.delayedCall(200, () => this.setFillStyle(0x0f4d0f));
     return true;
   }
 

@@ -9,8 +9,8 @@ export const BALANCE = {
     dodgeCooldown: 1500,
     dodgeDuration: 400,
     dodgeMultiplier: 2.5,
-    dodgeZoomOut: 0.98,
-    dodgeZoomTime: 100,
+    dodgeZoomOut: 0.99,
+    dodgeZoomTime: 200,
 
     hitZoomOut: 0.87,
     hitZoomTime: 500,
@@ -49,7 +49,7 @@ export const BALANCE = {
     reloadTime: 3000,
     bulletSpeed: 650,
     size: 24,
-    color: 0x7a1515,
+    color: 0x333333,
     cashDrop: 500,
   },
 

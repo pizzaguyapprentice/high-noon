@@ -112,8 +112,10 @@ export class Hud {
     const minimapBorder = scene.add.rectangle(
     this.minimap.centerX,
     this.minimap.centerY,
-    this.minimap.width + 10,
-    this.minimap.height + 10,  0x0);
+    this.minimap.width + 5,
+    this.minimap.height + 5,
+    ).setStrokeStyle(5, 0x97714a, 0.85);
+    
     this.minimap.setVisible(false);
     minimapBorder.setVisible(false);
     minimapBorder.setScrollFactor(0);
