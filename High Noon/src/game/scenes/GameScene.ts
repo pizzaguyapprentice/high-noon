@@ -63,8 +63,9 @@ export class GameScene extends Phaser.Scene {
 
     //not mounted upon death
     this.riding = false;
-    //honse spawns 60 pixels to the right of the player
-    this.horse = new Horse(this, playerSpawn.x + 60, playerSpawn.y);
+    //honse spawns
+    const horseSpawn = this.level.getSpawns('horse')[0];
+    this.horse = new Horse(this, horseSpawn.x, horseSpawn.y);
     this.events.on(Phaser.Scenes.Events.PRE_RENDER, this.syncHorse, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PRE_RENDER, this.syncHorse, this));
     //this.physics.add.collider(this.horse, this.level.walls, () => this.horse.onBump());
