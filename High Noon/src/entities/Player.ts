@@ -23,7 +23,7 @@ export class Player extends Phaser.GameObjects.Ellipse {
   private speedboostUntil = 0;
 
   constructor(scene: Phaser.Scene, x: number, y: number, walls: Phaser.Tilemaps.TilemapLayer) {
-    super(scene, x, y, 16, 16, 0x0f4d0f);
+    super(scene, x, y, 22, 22, 0x0f4d0f);
     scene.add.existing(this);
     scene.physics.add.existing(this);
     this.body.setCollideWorldBounds(true);

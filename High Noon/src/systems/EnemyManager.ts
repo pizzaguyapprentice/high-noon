@@ -165,7 +165,7 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
       detune: Phaser.Math.Between(-500, 500),
     });
     this.scene.sound.play(`death${Phaser.Math.Between(0, 8)}`, {
-      volume: Phaser.Math.FloatBetween(0.3, 0.35),
+      volume: Phaser.Math.FloatBetween(0.3, 0.28),
       detune: Phaser.Math.Between(0, 800),
     });
 
