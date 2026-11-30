@@ -65,6 +65,7 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
     const now = this.scene.time.now;
     for (const enemy of this.group.getChildren() as Enemy[]) {
       const distance = Phaser.Math.Distance.Between(enemy.x,enemy.y,this.target.x,this.target.y);
+      enemy.aimAt(this.target);
       const canSeeTarget = distance <= BALANCE.enemy.loseRange && this.level.hasLineOfSight(enemy,this.target);
       enemy.think({now,target:this.target,kills,distance,canSeeTarget});
 
@@ -102,7 +103,9 @@ export class EnemyManager extends Phaser.Events.EventEmitter {
     const direction = new Phaser.Math.Vector2(this.target.x - enemy.x, this.target.y - enemy.y)
       .rotate(Phaser.Math.FloatBetween(-BALANCE.enemy.spread, BALANCE.enemy.spread))
       .normalize();
-    this.projectiles.fireEnemyBullet(enemy.x, enemy.y, direction, enemy.bulletSpeed);
+    const muzzle = enemy.getMuzzlePosition();
+    this.projectiles.createShotSmoke(muzzle.x, muzzle.y);
+    this.projectiles.fireEnemyBullet(muzzle.x, muzzle.y, direction, enemy.bulletSpeed);
   }
 
   private findBossSpawn(): SpawnPoint {

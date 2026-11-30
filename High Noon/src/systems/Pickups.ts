@@ -43,15 +43,15 @@ export class Pickups {
     }
   }
 
-  dropCash(x: number, y: number, amount: number, onCollect: () => void) {
+  dropCash(x: number, y: number, onCollect: () => void) {
     this.createPickup(
       x,
       y,
-      `${BALANCE.goldBag.emoji} $${amount}`,
-      BALANCE.goldBag.bgColor,
-      BALANCE.goldBag.sound,
-      BALANCE.goldBag.size,
-      BALANCE.goldBag.padding,
+      BALANCE.cash.emoji,
+      BALANCE.cash.bgColor,
+      BALANCE.cash.sound,
+      BALANCE.cash.size,
+      BALANCE.cash.padding,
       onCollect,
     );
   }
