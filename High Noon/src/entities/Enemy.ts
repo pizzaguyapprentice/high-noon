@@ -99,6 +99,7 @@ export class Enemy extends Phaser.GameObjects.Rectangle {
     this.health = Math.max(0, this.health - amount);
     this.updateHealthBar();
     this.setFillStyle(0x780606);
+    this.scene.time.delayedCall(1000, () => this.setFillStyle(0x333333)); 
     return this.health <= 0;
   }
 
