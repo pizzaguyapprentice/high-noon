@@ -3,7 +3,7 @@ import { BALANCE } from '../config/balance.ts';
 
 type MoveKeys = Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
 
-export class Player extends Phaser.GameObjects.Rectangle {
+export class Player extends Phaser.GameObjects.Ellipse {
   static readonly Events = {
     Dodge: 'player-dodge',
   } as const;
