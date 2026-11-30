@@ -107,7 +107,8 @@ export class Hud {
     this.minimap.centerY,
     this.minimap.width + 10,
     this.minimap.height + 10,  0x0);
-
+    this.minimap.setVisible(false);
+    minimapBorder.setVisible(false);
     minimapBorder.setScrollFactor(0);
     minimapBorder.setDepth(100);
     this.minimap.ignore(minimapBorder); 
