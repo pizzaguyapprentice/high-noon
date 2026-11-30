@@ -3,8 +3,7 @@ import { BALANCE } from '../config/balance.ts';
 import type { Player } from '../entities/Player.ts';
 import type { Level } from '../world/Level.ts';
 
-const LIGHT_PANEL = { backgroundColor: '#cdc3a5', padding: { x: 8, y: 4 } };
-const DARK_PANEL = { backgroundColor: '#2a2a2a', padding: { x: 8, y: 4 } };
+const PANEL_PADDING = { padding: { x: 8, y: 4 } };
 
 export class Hud {
   private static readonly HOTBAR_DURATION = 2000;
@@ -16,7 +15,7 @@ export class Hud {
   private dynamiteText: Phaser.GameObjects.Text;
   private killText: Phaser.GameObjects.Text;
   private bountyText: Phaser.GameObjects.Text;
-  private bossWarning: Phaser.GameObjects.Text;
+  private bossWarning: Phaser.GameObjects.Container;
   private healthBar: Phaser.GameObjects.Image;
   private hotbarGroup: Phaser.GameObjects.Group;
   private hotbarHideTimer?: Phaser.Time.TimerEvent;
@@ -27,48 +26,54 @@ export class Hud {
   playerDot: Phaser.GameObjects.Arc;
 
   constructor(scene: Phaser.Scene, player: Player, level: Level) {
-    this.cashText = this.pin(scene.add.text(16, 16, '', {
-      fontSize: '32px', color: 'green', ...LIGHT_PANEL,
-    }));
-    this.ammoText = this.pin(scene.add.text(16, 52, '', {
-      fontSize: '24px', color: '#e00606', ...LIGHT_PANEL,
-    }));
+    const addPanel = (texture: string, x: number, y: number, width: number, height: number) =>
+      
+    scene.add.image(x, y, texture)
+    .setOrigin(0)
+    .setDisplaySize(width, height)
+    .setScrollFactor(0)
+    .setDepth(99);
+
+    this.cashText = this.pin(scene.add.text(908, 30, '', {
+      fontSize: '26px', color: '#fff5da', ...PANEL_PADDING,
+    }).setOrigin(0.5));
+    this.ammoText = this.pin(scene.add.text(808, 74, '', {
+      fontSize: '22px', color: '#742d1e', ...PANEL_PADDING,
+    }).setOrigin(0, 0.5));
     this.revolverText = this.pin(scene.add.text(20, 240, '1: revolver', {
-      fontSize: '24px', ...LIGHT_PANEL,
+      fontSize: '24px', ...PANEL_PADDING,
     }));
     this.rifleText = this.pin(scene.add.text(20, 280, '2: rifle', {
-      fontSize: '24px', ...LIGHT_PANEL,
+      fontSize: '24px', ...PANEL_PADDING,
     }));
     this.shotgunText = this.pin(scene.add.text(20, 320, '3: shotgun', {
-      fontSize: '24px', ...LIGHT_PANEL,
+      fontSize: '24px', ...PANEL_PADDING,
     }));
     this.dynamiteText = this.pin(scene.add.text(20, 360, '4: dynamite', {
-      fontSize: '24px', ...LIGHT_PANEL,
+      fontSize: '24px', ...PANEL_PADDING,
     }));
-    this.bountyText = this.pin(scene.add.text(850, 16, '', {
-      fontSize: '22px', color: '#e00606', ...DARK_PANEL,
-    }));
-    this.bossWarning = scene.add.text(scene.scale.width / 2, scene.scale.height / 2,
-      'Deadman Dan has heard wind of your tales.\nPrepare to fight!', {
+    this.bountyText = this.pin(scene.add.text(808, 713, '', {
+      fontSize: '22px', color: '#812f20', ...PANEL_PADDING,
+    }).setOrigin(0, 0.5));
+    this.bossWarning = scene.add.container(scene.scale.width / 2, scene.scale.height / 2, [
+      scene.add.image(0, 0, 'hud-banner').setDisplaySize(760, 104),
+      scene.add.text(0, 0, 'Deadman Dan has heard wind of your tales.\nPrepare to fight!', {
         fontSize: '28px',
         color: '#ffd447',
         align: 'center',
-        backgroundColor: '#2a2a2a',
-        padding: { x: 16, y: 12 },
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(110)
-      .setVisible(false);
-    this.killText = this.pin(scene.add.text(850, 45, '', {
-      fontSize: '22px', color: '#e00606', ...DARK_PANEL,
-    }));
-    this.healthBar = scene.add.image(70, 170, 'health4')
+      }).setOrigin(0.5),
+    ]).setScrollFactor(0).setDepth(110).setVisible(false);
+    this.killText = this.pin(scene.add.text(808, 740, '', {
+      fontSize: '22px', color: '#4d3322', ...PANEL_PADDING,
+    }).setOrigin(0, 0.5));
+    this.healthBar = scene.add.image(8, 8, 'health4')
+    .setOrigin(0)
     .setDisplaySize(120,120)
     .setScrollFactor(0)
     .setDepth(100);
 
     this.hotbarGroup = scene.add.group([
+      addPanel('hud-weapons', 12, 232, 360, 164),
       this.revolverText,
       this.rifleText,
       this.shotgunText,
@@ -77,7 +82,9 @@ export class Hud {
     this.hotbarGroup.setVisible(false);
 
     this.hudGroup = scene.add.group([ 
-
+    addPanel('hud-banner', 800, 8, 216, 44),
+    addPanel('hud-ammo', 800, 56, 216, 36),
+    addPanel('hud-bounty', 800, 696, 216, 64),
     this.cashText,
     this.ammoText,
     this.bountyText,
@@ -91,7 +98,7 @@ export class Hud {
     this.uiCamera = scene.cameras.add(0, 0, scene.scale.width, scene.scale.height);
     this.minimap = scene.cameras.add(
     scene.scale.width - minimapW - 15,
-    scene.scale.height - minimapH- 15,
+    scene.scale.height - minimapH - 85,
     minimapW,
     minimapH,
     );
@@ -216,7 +223,7 @@ export class Hud {
   }
 
   setAmmo(ammo: number, maxAmmo: number, reloading: boolean) {
-    const prefix = reloading ? 'Reloading : ' : 'Ammo: ';
+    const prefix = reloading ? 'Reloading: ' : 'Ammo: ';
     this.ammoText.setText(`${prefix}${ammo}/${maxAmmo}`);
   }
 

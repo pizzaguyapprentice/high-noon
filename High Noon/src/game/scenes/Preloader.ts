@@ -68,6 +68,10 @@ export class Preloader extends Scene{
         this.load.image('health3', 'health/health3.png');
         this.load.image('health2', 'health/health2.png');
         this.load.image('health1', 'health/health1.png');
+        this.load.image('hud-weapons', 'ui/panel.png');
+        this.load.image('hud-banner', 'ui/banner.png');
+        this.load.image('hud-ammo', 'ui/ammo.png');
+        this.load.image('hud-bounty', 'ui/bounty.png');
 
     
         //this.load.tilemapTiledJSON('testlevel', 'map/testlevel2.json');
