@@ -51,7 +51,7 @@ export class Projectiles {
     direction: Phaser.Math.Vector2,
     speed: number = BALANCE.enemy.bulletSpeed,
   ) {
-    const bullet = this.scene.add.rectangle(fromX, fromY, 6, 6, 0xffd000);
+    const bullet = this.scene.add.rectangle(fromX, fromY, 7, 7, 0x0);
     bullet.setData('damage', BALANCE.enemy.bulletDamage);
 
     this.enemyBullets.add(bullet);
