@@ -2,7 +2,7 @@ export const BALANCE = {
   
   player: {
     maxHealth: 4,
-    speed: 105,
+    speed: 95,
 
     reloadSpeed: 80,
 
@@ -20,7 +20,7 @@ export const BALANCE = {
 
   enemy: {
     maxHealth: 2,
-    speed: 80,
+    speed: 70,
 
     bulletDamage: 1,
     bulletSpeed: 500,
@@ -30,7 +30,7 @@ export const BALANCE = {
     clipSize: 6,
     spread: 0.7,
 
-    speedPerKill: 3,
+    speedPerKill: 1.2,
     killScalingCap: 20,
 
     loseRange:500,
@@ -44,7 +44,7 @@ export const BALANCE = {
     spawnThreshold: 100,
     spawnDistance: 220,
     maxHealth: 16,
-    speedMultiplier: 1.75,
+    speedMultiplier: 1.20,
     fireInterval: 900,
     reloadTime: 3000,
     bulletSpeed: 650,
@@ -59,7 +59,7 @@ export const BALANCE = {
     //px per second
     acceleration:200, 
     deceleration: 400,
-    speeds:{stand: 0, walk:70,trot:140,canter:220,gallop:320},
+    speeds:{stand: 0, walk:100,trot:200,canter:220,gallop:320},
     //radians per second
     turnRates:{stand:3,walk:3,trot:2.5,canter:2,gallop:1.4},
     //cam zoom out on horse
