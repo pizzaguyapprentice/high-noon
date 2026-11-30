@@ -14,6 +14,7 @@ export class Horse extends Phaser.GameObjects.Rectangle {
 
   owned = false;
   isRidden = false;
+  readonly dust: Phaser.GameObjects.Particles.ParticleEmitter;
 
   private gaitIndex = 0;
   // direction the horse faces in radians
@@ -29,7 +30,7 @@ export class Horse extends Phaser.GameObjects.Rectangle {
     scene.physics.add.existing(this);
 
     //circle body stays correct however the rectangle is rotated
-    this.body.setCircle(9, this.width/2-9, this.height / 2 - 9);
+    this.body.setCircle(9, this.width/2-9, this.height/2-9);
     this.body.setCollideWorldBounds(true);
     this.setDepth(4);
 
@@ -40,6 +41,24 @@ export class Horse extends Phaser.GameObjects.Rectangle {
 
     //so stop this one when the scene ends
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN,() => this.hooves.destroy());
+    if (!scene.textures.exists('dust')){
+      const dust = scene.add.graphics();
+      dust.fillStyle(0xffffff,1).fillCircle(4,4,4);
+      dust.generateTexture('dust',8,8);
+      dust.destroy();
+    }
+    this.dust = scene.add.particles(0, 0, 'dust', {
+      lifespan: 2000,                
+      speed: { min: 20, max: 60 },     
+      scale: { start: 0.8, end: 2 },      
+      alpha: { start: 0.3, end: 0 },    
+      tint: 0xa88a5a,                
+      quantity: 1,                      
+      frequency: 1000,
+      emitting: false,
+    }).setDepth(this.depth - 1);
+
+    this.dust.startFollow(this);
   }
 
   get gait(): Gait {
@@ -62,6 +81,7 @@ export class Horse extends Phaser.GameObjects.Rectangle {
     this.body.enable = true;
     this.body.reset(this.x, this.y);
     this.hooves.stop();
+    this.dust.emitting = false;
   }
 
   ride(delta: number, rider: Phaser.Physics.Arcade.Body) {
@@ -92,6 +112,7 @@ export class Horse extends Phaser.GameObjects.Rectangle {
     this.scene.physics.velocityFromRotation(this.heading, this.currentSpeed, rider.velocity);
     this.setRotation(this.heading);
     this.updateHooves();
+    this.updateDust();
   }
 
   idle() {
@@ -102,5 +123,21 @@ export class Horse extends Phaser.GameObjects.Rectangle {
     const progress = this.currentSpeed/BALANCE.horse.speeds.gallop;
     this.hooves.setRate(Phaser.Math.Linear(hoofrateslow, hoofratefast, progress));
     this.hooves.setVolume(progress>0.05?hoofvolume : 0);
+  }
+  private updateDust() {
+    const progress = this.currentSpeed / BALANCE.horse.speeds.gallop; // 0 standing, 1 full gallop
+
+    this.dust.emitting = progress > 0.15;
+    this.dust.frequency = Phaser.Math.Linear(180, 100, progress);
+
+    //spawn at the back of the horse
+    this.dust.followOffset.set(
+      -Math.cos(this.heading)*14,
+      -Math.sin(this.heading)*14,
+    );
+
+    //kick the dust backwards
+    const backwards = Phaser.Math.RadToDeg(this.heading)+180;
+    this.dust.setEmitterAngle({min:backwards-30, max:backwards+30});
   }
 }
