@@ -2,7 +2,7 @@ export const BALANCE = {
   
   player: {
     maxHealth: 4,
-    speed: 100,
+    speed: 105,
 
     reloadSpeed: 80,
 
@@ -20,7 +20,7 @@ export const BALANCE = {
 
   enemy: {
     maxHealth: 2,
-    speed: 60,
+    speed: 80,
 
     bulletDamage: 1,
     bulletSpeed: 500,

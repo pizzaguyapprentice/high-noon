@@ -278,6 +278,10 @@ export class GameScene extends Phaser.Scene {
     this.enemies.on(EnemyManager.Events.Killed, (enemy: Enemy) => {
       this.kills += 1;
       this.hud.setKills(this.kills);
+      this.cameras.main.shake(100, 0.025);
+      this.cameras.main.flashEffect.alpha = 0.08;
+      this.cameras.main.flash(80, 255, 200, 70);
+
       if (enemy.cashDrop > 0) {
         const amount = enemy.cashDrop;
         this.bossCashPending = true;
